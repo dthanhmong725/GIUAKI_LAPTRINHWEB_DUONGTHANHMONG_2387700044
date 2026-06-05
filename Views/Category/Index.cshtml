@@ -1,0 +1,84 @@
+@model IEnumerable<BUOI7_KIEMTRAGIUAKI_DuongThanhMong_2387700044.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Quản lý danh mục</h2>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i> Thêm danh mục mới
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">Chưa có danh mục nào.</div>
+            </div>
+        }
+        else
+        {
+            @foreach (var category in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">@category.Name</h5>
+                            <span class="badge bg-light text-dark">@category.Courses.Count học phần</span>
+                        </div>
+                        <div class="card-body">
+                            @if (category.Courses.Any())
+                            {
+                                <ul class="list-unstyled mb-0">
+                                    @foreach (var course in category.Courses.Take(3))
+                                    {
+                                        <li class="mb-1">
+                                            <i class="bi bi-book text-muted me-1"></i>
+                                            @course.Name
+                                        </li>
+                                    }
+                                    @if (category.Courses.Count > 3)
+                                    {
+                                        <li class="text-muted small">... và @(category.Courses.Count - 3) học phần khác</li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <p class="text-muted mb-0">Chưa có học phần nào.</p>
+                            }
+                        </div>
+                        <div class="card-footer d-flex gap-2">
+                            <a asp-action="Details" asp-route-id="@category.Id" class="btn btn-sm btn-info text-white flex-fill">
+                                <i class="bi bi-eye me-1"></i> Xem
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-warning flex-fill">
+                                <i class="bi bi-pencil me-1"></i> Sửa
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@category.Id" class="btn btn-sm btn-danger flex-fill">
+                                <i class="bi bi-trash me-1"></i> Xóa
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="mt-3">
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại Dashboard
+        </a>
+    </div>
+</div>

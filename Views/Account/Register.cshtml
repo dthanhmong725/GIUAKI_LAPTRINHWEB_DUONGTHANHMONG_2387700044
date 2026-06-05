@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Đăng ký tài khoản</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="/Account/Register">
+                        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Username</label>
+                            <input type="text" name="username" class="form-control"
+                                   placeholder="Nhập username..." required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" name="email" class="form-control"
+                                   placeholder="Nhập email..." required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Mật khẩu</label>
+                            <input type="password" name="password" class="form-control"
+                                   placeholder="Nhập mật khẩu..." required minlength="6" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Xác nhận mật khẩu</label>
+                            <input type="password" name="confirmPassword" class="form-control"
+                                   placeholder="Nhập lại mật khẩu..." required />
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                Đăng ký
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <small>Đã có tài khoản? <a href="/Account/Login">Đăng nhập ngay</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

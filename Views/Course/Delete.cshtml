@@ -1,0 +1,77 @@
+@model BUOI7_KIEMTRAGIUAKI_DuongThanhMong_2387700044.Models.Course
+
+@{
+    ViewData["Title"] = "Xóa học phần";
+}
+
+@{
+    var isPostBack = ViewContext.ModelState.IsValid == false;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Xóa học phần</h2>
+
+    @if (Model == null && !isPostBack)
+    {
+        <div class="alert alert-danger">Không tìm thấy học phần.</div>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    }
+    else if (Model != null)
+    {
+        <div class="alert alert-danger">
+            <h5>Bạn có chắc muốn xóa học phần này?</h5>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        @if (!string.IsNullOrEmpty(Model.Image))
+                        {
+                            <img src="@Model.Image" alt="@Model.Name"
+                                 style="max-height:200px; object-fit:cover; width:100%;"
+                                 class="rounded" />
+                        }
+                        else
+                        {
+                            <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                 style="height:200px;">
+                                <small class="text-muted">No image</small>
+                            </div>
+                        }
+                    </div>
+                    <div class="col-md-9">
+                        <table class="table table-borderless mb-0">
+                            <tr>
+                                <th style="width:150px;">Tên học phần:</th>
+                                <td class="fw-bold">@Model.Name</td>
+                            </tr>
+                            <tr>
+                                <th>Tín chỉ:</th>
+                                <td><span class="badge bg-primary">@Model.Credits</span></td>
+                            </tr>
+                            <tr>
+                                <th>Giảng viên:</th>
+                                <td>@Model.Lecturer</td>
+                            </tr>
+                            <tr>
+                                <th>Danh mục:</th>
+                                <td>@(Model.Category?.Name ?? "N/A")</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form method="post" asp-action="Delete">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-danger">
+                Xóa học phần
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                Hủy
+            </a>
+        </form>
+    }
+</div>

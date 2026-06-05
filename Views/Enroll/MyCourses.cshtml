@@ -1,0 +1,109 @@
+@model IEnumerable<BUOI7_KIEMTRAGIUAKI_DuongThanhMong_2387700044.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "Học phần của tôi";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Học phần của tôi</h2>
+        <a href="/Home" class="btn btn-outline-primary">
+            + Đăng ký thêm
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Warning"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            @TempData["Warning"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center py-5">
+            <h5 class="mb-3">Bạn chưa đăng ký học phần nào.</h5>
+            <a href="/Home" class="btn btn-primary">
+                Khám phá học phần
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <strong>Tổng số học phần đã đăng ký:</strong>
+                <span class="badge bg-primary ms-2">@Model.Count()</span>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0">
+                        <thead class="table-primary">
+                            <tr>
+                                <th style="width:50px;">#</th>
+                                <th>Hình ảnh</th>
+                                <th>Tên học phần</th>
+                                <th>Tín chỉ</th>
+                                <th>Giảng viên</th>
+                                <th>Danh mục</th>
+                                <th>Ngày đăng ký</th>
+                                <th style="width:130px;">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int i = 1;
+                                @foreach (var enrollment in Model)
+                                {
+                                    <tr>
+                                        <td>@(i++)</td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(enrollment.Course?.Image))
+                                            {
+                                                <img src="@enrollment.Course.Image" alt="@enrollment.Course.Name"
+                                                     style="width:50px; height:50px; object-fit:cover;"
+                                                     class="rounded" />
+                                            }
+                                            else
+                                            {
+                                                <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                                     style="width:50px; height:50px;">
+                                                    <small class="text-muted">No</small>
+                                                </div>
+                                            }
+                                        </td>
+                                        <td class="fw-semibold">@enrollment.Course?.Name</td>
+                                        <td><span class="badge bg-primary">@enrollment.Course?.Credits</span></td>
+                                        <td>@enrollment.Course?.Lecturer</td>
+                                        <td>@enrollment.Course?.Category?.Name</td>
+                                        <td>@enrollment.EnrollDate.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            <form method="post" action="/Enroll/Remove/@enrollment.CourseId"
+                                                  onsubmit="return confirm('Bạn có chắc muốn hủy đăng ký học phần này?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    Hủy
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>

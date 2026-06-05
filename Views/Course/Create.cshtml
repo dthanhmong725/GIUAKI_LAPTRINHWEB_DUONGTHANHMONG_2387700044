@@ -1,0 +1,103 @@
+@model BUOI7_KIEMTRAGIUAKI_DuongThanhMong_2387700044.Models.Course
+
+@{
+    ViewData["Title"] = "Thêm học phần mới";
+}
+
+@{
+    var isPostBack = ViewContext.ModelState["Name"] != null || ViewContext.ModelState["Credits"] != null;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Thêm học phần mới</h2>
+
+    <form method="post" asp-action="Create" enctype="multipart/form-data">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Tên học phần</label>
+                    <input type="text" name="Name"
+                           value="@ViewContext.ModelState["Name"]?.RawValue"
+                           class="form-control" />
+                    <span class="text-danger small">
+                        @Html.ValidationMessage("Name")
+                    </span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Số tín chỉ</label>
+                            <input type="number" name="Credits" min="1" max="10"
+                                   value="@ViewContext.ModelState["Credits"]?.RawValue"
+                                   class="form-control" />
+                            <span class="text-danger small">
+                                @Html.ValidationMessage("Credits")
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Giảng viên</label>
+                            <input type="text" name="Lecturer"
+                                   value="@ViewContext.ModelState["Lecturer"]?.RawValue"
+                                   class="form-control" />
+                            <span class="text-danger small">
+                                @Html.ValidationMessage("Lecturer")
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Danh mục</label>
+                        @if (ViewBag.Categories != null)
+                        {
+                            var selectedValue = ViewContext.ModelState["CategoryId"]?.RawValue?.ToString();
+                            <select name="CategoryId" class="form-select">
+                                <option value="">-- Chọn danh mục --</option>
+                                @foreach (var cat in ViewBag.Categories)
+                                {
+                                    <option value="@cat.Value" selected="@(selectedValue == cat.Value ? "selected" : null)">
+                                        @cat.Text
+                                    </option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            <select name="CategoryId" class="form-select">
+                                <option value="">-- Chưa có danh mục --</option>
+                            </select>
+                        }
+                        <span class="text-danger small">
+                            @Html.ValidationMessage("CategoryId")
+                        </span>
+                    </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Hình ảnh (URL)</label>
+                    <input type="text" name="Image"
+                           value="@ViewContext.ModelState["Image"]?.RawValue"
+                           class="form-control"
+                           placeholder="https://placehold.co/400x200?text=Name" />
+                    <small class="text-muted">Nhập URL ảnh hoặc upload file bên dưới</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Hoặc upload file ảnh</label>
+                    <input type="file" name="ImageFile" class="form-control" accept="image/*" />
+                    <small class="text-muted">Chọn file ảnh (jpg, png, gif...)</small>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary">
+                    Lưu
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    Quay lại
+                </a>
+            </div>
+        </div>
+    </form>
+</div>

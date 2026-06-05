@@ -1,0 +1,6 @@
+.vs/
+*.vsidx
+*.md
+bin/
+obj/
+appsettings.Development.json

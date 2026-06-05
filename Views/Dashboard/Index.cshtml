@@ -1,0 +1,212 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+@{
+    var enrollmentsByMonth = ViewBag.EnrollmentsByMonth as List<dynamic>;
+    var allStudents = ViewBag.AllStudentsWithEnrollments as List<dynamic>;
+    var unpopularCourses = ViewBag.UnpopularCourses as List<string>;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @* ── 4 Cards tổng quan ── *@
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-primary shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-2">
+                        <i class="bi bi-book fs-1 text-primary"></i>
+                    </div>
+                    <h1 class="display-5 fw-bold text-primary">@ViewBag.TotalCourses</h1>
+                    <p class="mb-0 text-muted small">Tổng học phần</p>
+                </div>
+                <div class="card-footer bg-primary bg-opacity-10 text-center py-2">
+                    <a href="/Course" class="text-decoration-none small">Xem chi tiết →</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-success shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-2">
+                        <i class="bi bi-people fs-1 text-success"></i>
+                    </div>
+                    <h1 class="display-5 fw-bold text-success">@ViewBag.TotalStudents</h1>
+                    <p class="mb-0 text-muted small">Tổng sinh viên</p>
+                </div>
+                <div class="card-footer bg-success bg-opacity-10 text-center py-2">
+                    <span class="text-muted small">Role Student</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-warning shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-2">
+                        <i class="bi bi-journal-check fs-1 text-warning"></i>
+                    </div>
+                    <h1 class="display-5 fw-bold text-warning">@ViewBag.TotalEnrollments</h1>
+                    <p class="mb-0 text-muted small">Tổng lượt đăng ký</p>
+                </div>
+                <div class="card-footer bg-warning bg-opacity-10 text-center py-2">
+                    <span class="text-muted small">Tổng enrollment</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-info shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-2">
+                        <i class="bi bi-tags fs-1 text-info"></i>
+                    </div>
+                    <h1 class="display-5 fw-bold text-info">@ViewBag.TotalCategories</h1>
+                    <p class="mb-0 text-muted small">Tổng danh mục</p>
+                </div>
+                <div class="card-footer bg-info bg-opacity-10 text-center py-2">
+                    <a href="/Category" class="text-decoration-none small">Xem danh mục →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* ── Biểu đồ đăng ký theo tháng ── *@
+    @if (enrollmentsByMonth != null && enrollmentsByMonth.Count > 0)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0"><i class="bi bi-graph-up-arrow me-1"></i> Số lượt đăng ký theo tháng (12 tháng gần nhất)</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="monthlyEnrollChart" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* ── Danh sách tất cả sinh viên đã đăng ký ── *@
+    @if (allStudents != null && allStudents.Count > 0)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="bi bi-person-lines-fill me-1"></i> Danh sách sinh viên đã đăng ký (@allStudents.Count sinh viên)</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                            <table class="table table-hover table-striped mb-0">
+                                <thead class="table-light position-sticky top-0">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Tên đăng nhập</th>
+                                        <th>Email</th>
+                                        <th class="text-center">Số học phần đã đăng ký</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{ int idx = 1; }
+                                    @foreach (var s in allStudents)
+                                    {
+                                        <tr>
+                                            <td>@(idx++)</td>
+                                            <td class="fw-semibold">@(s.UserName ?? "N/A")</td>
+                                            <td>@(s.Email ?? "-")</td>
+                                            <td class="text-center">
+                                                <span class="badge bg-success">@s.EnrollCount học phần</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* ── Học phần chưa có ai đăng ký ── *@
+    @if (unpopularCourses != null && unpopularCourses.Count > 0)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-danger shadow-sm">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-1"></i> Học phần chưa có ai đăng ký (@unpopularCourses.Count học phần)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var name in unpopularCourses)
+                            {
+                                <span class="badge bg-danger-subtle text-danger border border-danger px-3 py-2">@name</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="d-flex gap-2 flex-wrap mb-4">
+        <a href="/Course" class="btn btn-primary">
+            <i class="bi bi-book me-1"></i> Quản lý học phần
+        </a>
+        <a href="/Category" class="btn btn-info text-white">
+            <i class="bi bi-tags me-1"></i> Quản lý danh mục
+        </a>
+        <a href="/Students" class="btn btn-success">
+            <i class="bi bi-people me-1"></i> Quản lý sinh viên
+        </a>
+        <a href="/Home" class="btn btn-outline-secondary">
+            <i class="bi bi-house me-1"></i> Trang chủ
+        </a>
+    </div>
+</div>
+
+@* ── Chart.js Initialization ── *@
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    @* ── Monthly Enrollments Line Chart ── *@
+    @if (enrollmentsByMonth != null && enrollmentsByMonth.Count > 0)
+    {
+        @:const monthLabels = [@Html.Raw(string.Join(",", enrollmentsByMonth.Select(m => $"'Tháng {m.Month}/{m.Year}'")))];
+        @:const monthCounts = [@string.Join(",", enrollmentsByMonth.Select(m => m.Count))];
+        @:new Chart(document.getElementById('monthlyEnrollChart'), {
+        @:    type: 'line',
+        @:    data: {
+        @:        labels: monthLabels,
+        @:        datasets: [{
+        @:            label: 'Số lượt đăng ký',
+        @:            data: monthCounts,
+        @:            fill: true,
+        @:            backgroundColor: 'rgba(13,110,253,0.1)',
+        @:            borderColor: 'rgba(13,110,253,1)',
+        @:            borderWidth: 2,
+        @:            tension: 0.4,
+        @:            pointBackgroundColor: 'rgba(13,110,253,1)',
+        @:            pointRadius: 4
+        @:        }]
+        @:    },
+        @:    options: {
+        @:        responsive: true,
+        @:        plugins: { legend: { display: false } },
+        @:        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        @:    }
+        @:});
+    }
+</script>
+}
